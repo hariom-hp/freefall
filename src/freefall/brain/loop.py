@@ -1066,8 +1066,8 @@ def table_change_backs(cmd: Command | None, before: dict, after: dict) -> bool:
 def _task_result_changed(before: dict, after: dict, task: str) -> bool:
     """A sibling result row can report the effect of a click or Return."""
 
-    def rows(elements: dict) -> Counter:
-        keys = Counter()
+    def rows(elements: dict) -> Counter[tuple[tuple, str | None]]:
+        keys: Counter[tuple[tuple, str | None]] = Counter()
         for element in elements.values():
             row = _table_row(element)
             names = tuple(row.get(key) for key in table_proof.NAME_KEYS)
